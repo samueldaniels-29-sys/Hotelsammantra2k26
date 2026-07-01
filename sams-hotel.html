@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam's Hotel | Comfort & Hospitality</title>
+<meta name="description" content="Book your stay at Sam's Hotel — comfortable rooms, great amenities and warm hospitality.">
+<meta name="keywords" content="hotel, Sam's Hotel, booking, rooms, spa, dining">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;line-height:1.6;color:#213547;background:#f7fbff}
+.container{width:90%;max-width:1100px;margin:auto}
+.site-header{background:#0f4c81;color:#fff;position:sticky;top:0;z-index:10}
+.header-inner{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{color:#fff;font-size:24px;font-weight:bold;text-decoration:none}
+.nav-links{display:flex;gap:16px}
+.nav-links a{color:#fff;text-decoration:none;font-weight:600}
+.nav-links a:hover{text-decoration:underline}
+.menu-btn{display:none;background:#fff;color:#0f4c81;border:none;padding:8px 12px;font-size:22px;border-radius:6px;cursor:pointer}
+.hero{min-height:70vh;background:linear-gradient(rgba(15,76,129,.75),rgba(15,76,129,.55));color:#fff;display:flex;align-items:center;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:48px;margin-bottom:12px}
+.hero p{font-size:20px;margin-bottom:24px}
+.page-banner{background:linear-gradient(135deg,#0f4c81,#1780a1);color:#fff;padding:70px 0;text-align:center}
+.page-banner h1{font-size:40px;margin-bottom:10px}
+.section{padding:50px 0}
+.section h2{text-align:center;margin-bottom:28px;font-size:32px;color:#0f4c81}
+.section p.lead{text-align:center;max-width:650px;margin:-16px auto 30px;color:#4a5b6b}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;padding:24px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08);transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card h3{color:#0f4c81;margin-bottom:10px}
+.room-img,.gallery-grid img,.dest-img{width:100%;height:170px;border-radius:10px;margin-bottom:14px;background:#eef7ff;display:block}
+.price{color:#0f7b4f;font-weight:bold;font-size:18px}
+.btn{display:inline-block;background:#ffb703;color:#1d3557;padding:12px 18px;margin:6px;border-radius:8px;text-decoration:none;border:none;cursor:pointer;font-weight:bold;font-size:15px}
+.btn:hover{background:#ffc533}
+.btn-outline{background:transparent;border:2px solid #fff;color:#fff}
+.btn.small{padding:8px 12px}
+.highlight{background:#e9f6ff;border-radius:14px;text-align:center;margin-bottom:40px;padding:30px 20px}
+.two-column{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:start}
+.info-box,.form-section form{background:#fff;padding:26px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.info-box ul{margin-left:22px}
+form{max-width:650px;margin:auto}
+label{display:block;margin-top:14px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #c9d6df;border-radius:8px;font-size:16px;font-family:inherit}
+.result{margin-top:12px;font-weight:bold;color:#0f7b4f}
+.amenity-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.amenity-icons div{background:#fff;padding:22px 10px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.amenity-icons svg{width:44px;height:44px;margin-bottom:10px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gallery-grid img{height:190px;object-fit:cover;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testimonial{background:#fff;padding:24px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.testimonial .stars{color:#ffb703;margin-bottom:8px}
+.site-footer{background:#0f4c81;color:#fff;padding-top:32px}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.site-footer a{color:#ffdd77}
+.copyright{text-align:center;padding:18px;background:#0a355b;margin-top:24px}
+@media(max-width:900px){.cards,.footer-grid,.amenity-icons{grid-template-columns:repeat(2,1fr)}.gallery-grid{grid-template-columns:repeat(2,1fr)}.two-column{grid-template-columns:1fr}.testimonials{grid-template-columns:1fr}}
+@media(max-width:650px){.menu-btn{display:block}.nav-links{display:none;flex-direction:column;width:100%;background:#0a355b;padding:14px;margin-top:12px;border-radius:8px}.nav-links.show{display:flex}.header-inner{flex-wrap:wrap}.hero h1{font-size:32px}.hero p{font-size:16px}.cards,.footer-grid,.gallery-grid,.amenity-icons{grid-template-columns:1fr}.page-banner h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#home">Sam's Hotel</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Booking</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <svg class="hero-bg" viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1780a1"/><stop offset="1" stop-color="#0f4c81"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3f6b"/><stop offset="1" stop-color="#082f52"/></linearGradient>
+    </defs>
+    <rect width="1100" height="620" fill="url(#sky)"/>
+    <circle cx="920" cy="110" r="60" fill="#ffe08a" opacity="0.9"/>
+    <rect y="420" width="1100" height="200" fill="url(#sea)"/>
+    <path d="M0 420 Q 60 400 120 420 T 240 420 T 360 420 T 480 420 T 600 420 T 720 420 T 840 420 T 960 420 T 1100 420 V620 H0 Z" fill="#0e4c81" opacity="0.6"/>
+    <rect x="150" y="260" width="220" height="170" fill="#f2f2ec"/>
+    <rect x="150" y="230" width="220" height="30" fill="#d8d3c4"/>
+    <g fill="#0f4c81" opacity="0.85">
+      <rect x="170" y="280" width="24" height="24"/><rect x="210" y="280" width="24" height="24"/><rect x="250" y="280" width="24" height="24"/><rect x="290" y="280" width="24" height="24"/><rect x="330" y="280" width="24" height="24"/>
+      <rect x="170" y="320" width="24" height="24"/><rect x="210" y="320" width="24" height="24"/><rect x="250" y="320" width="24" height="24"/><rect x="290" y="320" width="24" height="24"/><rect x="330" y="320" width="24" height="24"/>
+      <rect x="170" y="360" width="24" height="24"/><rect x="210" y="360" width="24" height="24"/><rect x="250" y="360" width="24" height="24"/><rect x="290" y="360" width="24" height="24"/><rect x="330" y="360" width="24" height="24"/>
+    </g>
+    <rect x="235" y="390" width="50" height="40" fill="#0a355b"/>
+    <g stroke="#fff" stroke-width="4" opacity="0.5">
+      <path d="M0 470 Q 30 460 60 470 T 120 470"/>
+      <path d="M900 500 Q 930 490 960 500 T 1020 500"/>
+      <path d="M500 530 Q 530 520 560 530 T 620 530"/>
+    </g>
+    <ellipse cx="800" cy="350" rx="30" ry="10" fill="#2f6e8f"/>
+    <path d="M780 350 Q 800 300 820 350" fill="#2f6e8f"/>
+  </svg>
+  <div class="container hero-content">
+    <h1>Welcome to Sam's Hotel</h1>
+    <p>Comfortable rooms, warm hospitality, memorable stays.</p>
+    <a class="btn" href="#booking">Book Your Stay</a>
+    <a class="btn btn-outline" href="#rooms">Explore Rooms</a>
+  </div>
+</section>
+
+<section class="container section highlight">
+  <h2>Why Stay With Us</h2>
+  <div class="cards">
+    <article class="card"><h3>Ocean View Rooms</h3><p>Wake up to panoramic sea views from every room in the hotel.</p></article>
+    <article class="card"><h3>Award-Winning Spa</h3><p>Rejuvenate with signature treatments inspired by coastal traditions.</p></article>
+    <article class="card"><h3>Fine Dining</h3><p>Locally sourced cuisine crafted by our in-house chefs.</p></article>
+  </div>
+</section>
+
+<section class="container section" id="rooms">
+  <h2>Our Rooms & Suites</h2>
+  <p class="lead">Choose the perfect space for your stay, from cozy deluxe rooms to expansive ocean suites.</p>
+  <div class="cards">
+    <article class="card destination">
+      <svg class="room-img" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="170" fill="#dfeefb"/>
+        <rect x="0" y="120" width="300" height="50" fill="#c9dce8"/>
+        <rect x="30" y="70" width="100" height="55" rx="6" fill="#fff"/>
+        <rect x="30" y="60" width="100" height="14" rx="6" fill="#0f4c81"/>
+        <circle cx="230" cy="45" r="18" fill="#ffd166"/>
+        <rect x="160" y="90" width="16" height="45" fill="#8a6d4b"/>
+        <rect x="150" y="80" width="36" height="14" rx="6" fill="#0f7b4f"/>
+      </svg>
+      <h3>Deluxe Room</h3><p>28 sqm, city view, king bed, workspace.</p><p class="price">₹6,500/night</p>
+      <a class="btn small" href="#booking">Book Now</a>
+    </article>
+    <article class="card destination">
+      <svg class="room-img" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="170" fill="#dfeefb"/>
+        <rect x="0" y="130" width="300" height="40" fill="#c9dce8"/>
+        <rect x="20" y="60" width="130" height="65" rx="6" fill="#fff"/>
+        <rect x="20" y="50" width="130" height="14" rx="6" fill="#1780a1"/>
+        <rect x="170" y="90" width="90" height="40" rx="8" fill="#ffb703" opacity="0.85"/>
+        <circle cx="260" cy="45" r="16" fill="#ffd166"/>
+      </svg>
+      <h3>Ocean Suite</h3><p>48 sqm, private balcony, sea view, lounge area.</p><p class="price">₹11,900/night</p>
+      <a class="btn small" href="#booking">Book Now</a>
+    </article>
+    <article class="card destination">
+      <svg class="room-img" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="170" fill="#dfeefb"/>
+        <rect x="0" y="125" width="300" height="45" fill="#c9dce8"/>
+        <rect x="25" y="70" width="90" height="55" rx="6" fill="#fff"/>
+        <rect x="25" y="60" width="90" height="14" rx="6" fill="#0f4c81"/>
+        <rect x="135" y="70" width="90" height="55" rx="6" fill="#fff"/>
+        <rect x="135" y="60" width="90" height="14" rx="6" fill="#0f4c81"/>
+        <circle cx="260" cy="40" r="14" fill="#ffd166"/>
+      </svg>
+      <h3>Family Room</h3><p>55 sqm, two queen beds, connecting option available.</p><p class="price">₹9,200/night</p>
+      <a class="btn small" href="#booking">Book Now</a>
+    </article>
+  </div>
+</section>
+
+<section class="container section" id="amenities">
+  <h2>Amenities</h2>
+  <div class="amenity-icons">
+    <div>
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#e9f6ff"/><path d="M8 30 Q14 24 20 30 T32 30 T40 30" stroke="#0f4c81" stroke-width="3" fill="none"/><path d="M8 24 Q14 18 20 24 T32 24 T40 24" stroke="#1780a1" stroke-width="3" fill="none"/></svg>
+      <p>Infinity Pool</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#e9f6ff"/><path d="M24 8c-6 6-6 10-2 14a6 6 0 1 1 4 0c4-4 4-8-2-14z" fill="#0f7b4f"/><rect x="14" y="34" width="20" height="4" rx="2" fill="#0f4c81"/></svg>
+      <p>Spa & Wellness</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#e9f6ff"/><path d="M24 14a10 10 0 0 1 10 10" stroke="#0f4c81" stroke-width="3" fill="none"/><path d="M24 20a4 4 0 0 1 4 4" stroke="#1780a1" stroke-width="3" fill="none"/><circle cx="24" cy="30" r="2" fill="#0f4c81"/></svg>
+      <p>Free Wi-Fi</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#e9f6ff"/><path d="M16 14v10a4 4 0 0 0 8 0V14M20 14v20" stroke="#0f4c81" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 14v20M32 14c4 0 4 6 0 6" stroke="#0f7b4f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <p>Fine Dining</p>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery-grid">
+    <svg class="gallery-item" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="190" fill="#0f4c81"/><rect x="20" y="60" width="160" height="110" fill="#f2f2ec"/><rect x="40" y="90" width="30" height="80" fill="#8a6d4b"/><rect x="90" y="90" width="30" height="80" fill="#8a6d4b"/><rect x="140" y="90" width="30" height="80" fill="#8a6d4b"/><circle cx="100" cy="30" r="16" fill="#ffd166"/></svg>
+    <svg class="gallery-item" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="190" fill="#1780a1"/><rect y="130" width="200" height="60" fill="#0b3f6b"/><path d="M0 130 Q25 120 50 130 T100 130 T150 130 T200 130" fill="#2f6e8f"/><rect x="70" y="60" width="60" height="70" rx="8" fill="#fff" opacity="0.9"/></svg>
+    <svg class="gallery-item" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="190" fill="#eef7ff"/><rect x="30" y="40" width="140" height="90" rx="6" fill="#fff"/><rect x="30" y="30" width="140" height="16" rx="6" fill="#0f4c81"/><rect x="45" y="60" width="45" height="45" fill="#ffb703" opacity="0.7"/><rect x="110" y="60" width="45" height="45" fill="#0f7b4f" opacity="0.7"/></svg>
+    <svg class="gallery-item" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="190" fill="#0a355b"/><circle cx="100" cy="70" r="35" fill="#ffd166"/><rect y="130" width="200" height="60" fill="#0b3f6b"/><path d="M0 140 Q25 130 50 140 T100 140 T150 140 T200 140" fill="#1780a1"/></svg>
+  </div>
+</section>
+
+<section class="container section highlight">
+  <h2>What Our Guests Say</h2>
+  <div class="testimonials">
+    <div class="testimonial"><p class="stars">★★★★★</p><p>"Our suite was spacious and comfortable, and the staff at Sam's Hotel were incredibly attentive throughout our stay."</p><p style="margin-top:10px;font-weight:bold">— Ananya R.</p></div>
+    <div class="testimonial"><p class="stars">★★★★★</p><p>"Best spa experience we've had. The whole resort felt calm, clean and beautifully designed."</p><p style="margin-top:10px;font-weight:bold">— Rohan M.</p></div>
+    <div class="testimonial"><p class="stars">★★★★☆</p><p>"Great location right by the water, wonderful breakfast spread every morning."</p><p style="margin-top:10px;font-weight:bold">— Priya S.</p></div>
+  </div>
+</section>
+
+<section class="container section form-section" id="booking">
+  <h2>Book Your Stay</h2>
+  <div class="two-column">
+    <div class="info-box">
+      <h3>Why Book Direct</h3>
+      <ul>
+        <li>Best rate guarantee</li>
+        <li>Free cancellation up to 48 hours before check-in</li>
+        <li>Complimentary breakfast for direct bookings</li>
+        <li>Early check-in subject to availability</li>
+      </ul>
+    </div>
+    <form id="bookingForm">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" required>
+      <label for="email">Email *</label>
+      <input type="email" id="email" required>
+      <label for="phone">Phone (10 digit) *</label>
+      <input type="tel" id="phone" required>
+      <label for="roomType">Room Type *</label>
+      <select id="roomType" required>
+        <option value="">Select a room</option>
+        <option value="6500">Deluxe Room – ₹6,500/night</option>
+        <option value="11900">Ocean Suite – ₹11,900/night</option>
+        <option value="9200">Family Room – ₹9,200/night</option>
+      </select>
+      <label for="nights">Number of Nights *</label>
+      <input type="number" id="nights" min="1" value="1" required>
+      <button type="button" class="btn small" onclick="calculateCost()">Estimate Cost</button>
+      <p class="result" id="costResult"></p>
+      <button type="submit" class="btn">Submit Enquiry</button>
+      <p id="formMessage" style="margin-top:10px;font-weight:bold"></p>
+    </form>
+  </div>
+</section>
+
+<section class="container section" id="contact">
+  <h2>Contact Us</h2>
+  <div class="info-box">
+    <p><strong>Address:</strong> MG Road, Hyderabad, India</p>
+    <p><strong>Phone:</strong> +91-9876543210</p>
+    <p><strong>Email:</strong> stay@samshotel.com</p>
+    <p><strong>Front Desk:</strong> Available 24/7</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>Sam's Hotel</h3>
+      <p>A comfortable hotel offering great rooms, dining and hospitality for every guest.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <p><a href="#rooms">Rooms</a> | <a href="#amenities">Amenities</a> | <a href="#booking">Book Now</a></p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>Email: stay@samshotel.com<br>Phone: +91-9876543210</p>
+    </div>
+  </div>
+  <p class="copyright">© 2026 Sam's Hotel. All rights reserved.</p>
+</footer>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+if(menuBtn&&navLinks){menuBtn.addEventListener("click",function(){navLinks.classList.toggle("show")})}
+
+const bookingForm=document.getElementById("bookingForm");
+if(bookingForm){
+  bookingForm.addEventListener("submit",function(event){
+    event.preventDefault();
+    const name=document.getElementById("name").value.trim();
+    const email=document.getElementById("email").value.trim();
+    const phone=document.getElementById("phone").value.trim();
+    const roomType=document.getElementById("roomType").value;
+    const formMessage=document.getElementById("formMessage");
+    if(name===""||email===""||phone===""||roomType===""){
+      formMessage.style.color="red";
+      formMessage.textContent="Please fill all required fields.";
+      return;
+    }
+    if(!email.includes("@")||!email.includes(".")){
+      formMessage.style.color="red";
+      formMessage.textContent="Please enter a valid email address.";
+      return;
+    }
+    if(phone.length!==10||isNaN(phone)){
+      formMessage.style.color="red";
+      formMessage.textContent="Please enter a valid 10-digit mobile number.";
+      return;
+    }
+    formMessage.style.color="green";
+    formMessage.textContent="Thank you! Your booking enquiry has been submitted.";
+    bookingForm.reset();
+  });
+}
+
+function calculateCost(){
+  const roomType=document.getElementById("roomType");
+  const nights=document.getElementById("nights");
+  const costResult=document.getElementById("costResult");
+  const price=Number(roomType.value);
+  const n=Number(nights.value);
+  if(!price){
+    costResult.style.color="red";
+    costResult.textContent="Please select a room type first.";
+    return;
+  }
+  if(n<=0){
+    costResult.style.color="red";
+    costResult.textContent="Please enter a valid number of nights.";
+    return;
+  }
+  const total=price*n;
+  costResult.style.color="green";
+  costResult.textContent="Estimated Total Cost: ₹"+total.toLocaleString("en-IN");
+}
+</script>
+</body>
+</html>
